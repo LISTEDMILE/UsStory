@@ -618,6 +618,7 @@ export default function SeeCreationViewer() {
     /* ================= FETCH STORY ================= */
     React.useEffect(() => {
         const fetchIsPrivate = async () => {
+            setLoading(true);
             try {
                 const isPrivateData = await apiFetch(
                     `/viewer/isPrivate/${creationId}`,
@@ -630,7 +631,7 @@ export default function SeeCreationViewer() {
 
                 if (!isPrivate) {
                     setShowPass(false);
-                    fetchCreation();
+                    await fetchCreation();
                 }
             } catch (err) {
                 setError(err.message);
@@ -916,7 +917,7 @@ export default function SeeCreationViewer() {
         );
     }
 
-    if (!creation) return null;
+    if (!creation) return <div className={`min-h-screen bg-black`} />;
 
     const selectedTrack = MUSIC_MAP.find(
         (track) => track.id === creation.musicMood,
@@ -1049,7 +1050,7 @@ export default function SeeCreationViewer() {
                                 <div key={i} className=" moment relative">
                                     {/* OUTER CONTAINER */}
                                     <div
-                                        className={`no-scrollbar w-[95vw] md:w-[80vw] flex flex-col md:flex-row md:flex-row-reverse items-center rounded-[2.5rem] bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_20px_80px_rgba(0,0,0,0.4)] overflow-hidden overflow-y-scroll max-h-[80dvh]`}
+                                        className={`no-scrollbar p-4 w-[85vw] md:w-[80vw] flex flex-col md:flex-row md:flex-row-reverse items-center rounded-[2.5rem] bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_20px_80px_rgba(0,0,0,0.4)] overflow-hidden overflow-y-scroll max-h-[80dvh]`}
                                     >
                                         {/* CENTER LINE */}
                                         <div
