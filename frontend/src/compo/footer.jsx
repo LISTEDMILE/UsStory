@@ -6,26 +6,7 @@ export default function Footer() {
     <>
       {/* ================= TOP FOOTER ================= */}
       <footer className="border-t border-white/10 py-8 sm:py-10 text-center text-white/40">
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-8 mb-6 sm:mb-8 px-4">
-          <Link to="/" className="hover:text-white transition">
-            Home
-          </Link>
-          <Link to="/aboutUs" className="hover:text-white transition">
-            About
-          </Link>
-          <Link to="/help" className="hover:text-white transition">
-            Help
-          </Link>
-          <Link to="/contactUs" className="hover:text-white transition">
-            Contact Us
-          </Link>
-          <Link to="/auth/login" className="hover:text-white transition">
-            Login
-          </Link>
-          <Link to="/auth/signUp" className="hover:text-white transition">
-            Sign Up
-          </Link>
-        </div>
+       
 
         <p className="text-sm sm:text-base">UsStory. Crafted with emotion.</p>
       </footer>
@@ -55,15 +36,24 @@ export default function Footer() {
             <span className="mb-4 md:mb-0">{new Date().getFullYear()}</span>
 
             <div className="flex gap-8">
-              <span className="hover:text-white transition duration-300 cursor-pointer">
-                Privacy
-              </span>
-              <span className="hover:text-white transition duration-300 cursor-pointer">
-                Terms
-              </span>
-              <span className="hover:text-white transition duration-300 cursor-pointer">
-                Contact
-              </span>
+              <Link to="/" className="hover:text-white transition">
+            Home
+          </Link>
+          <Link to="/aboutUs" className="hover:text-white transition">
+            About
+          </Link>
+          <Link to="/help" className="hover:text-white transition">
+            Help
+          </Link>
+          <Link to="/contactUs" className="hover:text-white transition">
+            Contact Us
+          </Link>
+          <Link to="/auth/login" className="hover:text-white transition">
+            Login
+          </Link>
+          <Link to="/auth/signUp" className="hover:text-white transition">
+            Sign Up
+          </Link>
             </div>
           </div>
         </div>

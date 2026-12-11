@@ -603,8 +603,7 @@ navigate("/creator/creations");
                             type="button"
                             onClick={() => removeImage(index, imgIndex)}
                             className="absolute right-2 top-2 rounded-full bg-black/70 px-2 py-1
-              text-xs text-red-400 opacity-0 transition
-              group-hover:opacity-100"
+              text-xs text-red-400"
                           >
                             ✕
                           </button>
