@@ -327,7 +327,9 @@ export default function StoryPage({
                 {" "}
                 <div className="scrollHint absolute flex top-50 flex-col items-center text-sm opacity-70">
                     <span className="mb-4 tracking-widest uppercase text-2xl">
-                        Scroll Down Slowly...
+                        Scroll Down Slowly <br />
+                        And keep scrolling <br />
+                        Very Slowly and gently
                     </span>
 
                     <div className="w-14 h-25 border-2 border-current rounded-full flex justify-center">
@@ -486,7 +488,7 @@ export default function StoryPage({
 
             {/* ===== CLOSING ===== */}
             {creation.closingNote && (
-                <section className=" parentClosingPara flex min-h-[1000vh] items-center justify-center px-6 mt-96 text-center">
+                <section className=" parentClosingPara flex min-h-[300vh] items-center justify-center px-6 mt-96 text-center">
                     <div className="fade-up max-w-3xl sticky top-[40vh]">
                         <p className="closingPara text-md md:text-2xl italic opacity-90 ">
                             “{creation.closingNote}”

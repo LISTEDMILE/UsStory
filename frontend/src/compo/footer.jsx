@@ -35,7 +35,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center w-full pt-12 border-t border-white/10 text-xs text-white/40">
             <span className="mb-4 md:mb-0">{new Date().getFullYear()}</span>
 
-            <div className="flex gap-8">
+            <div className="flex gap-8 flex-wrap p-6 gap-y-4">
               <Link to="/" className="hover:text-white transition">
             Home
           </Link>
