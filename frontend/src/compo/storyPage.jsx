@@ -228,7 +228,7 @@ export default function StoryPage({
 
     /* ================= STATES ================= */
 
-    if (loading) {
+    if (loading ) {
         return (
             <div className="flex min-h-screen items-center justify-center bg-black text-white">
                 <div className="text-center space-y-4">
@@ -249,7 +249,20 @@ export default function StoryPage({
         );
     }
 
-    if (!creation) return null;
+     if(!creation ) {
+        return (
+            <div className="flex min-h-screen items-center justify-center bg-black text-white">
+                <div className="text-center space-y-4">
+                    <div className="mx-auto h-12 w-12 animate-spin rounded-full border-2 border-violet-400 border-t-transparent" />
+                    <p className="text-neutral-400">
+                        Preparing something beautiful…
+                    </p>
+                </div>
+            </div>
+        );
+    }
+
+    
 
     const selectedTrack = MUSIC_MAP.find(
         (track) => track.id === creation.musicMood,

@@ -582,7 +582,7 @@ export default function SeeCreationViewer() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [musicStarted, setMusicStarted] = useState(false);
-    const [showPass, setShowPass] = useState(true);
+    const [showPass, setShowPass] = useState(false);
     const [password, setPassword] = useState("");
     const [passError, setPassError] = useState("");
     const [passLoading, setPassLoading] = useState(false);
@@ -631,8 +631,10 @@ export default function SeeCreationViewer() {
                 const isPrivate = isPrivateData.visibility === "private";
 
                 if (!isPrivate) {
-                    setShowPass(false);
                     await fetchCreation();
+                }
+                else {
+                    setShowPass(true);
                 }
             } catch (err) {
                 setError(err.message);
@@ -644,7 +646,7 @@ export default function SeeCreationViewer() {
         setLoading(false);
     }, [creationId]);
 
-    if (showPass && !loading) {
+    if (!loading && showPass) {
         return (
             <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/90 backdrop-blur-md">
                 <div className="w-[90vw] max-w-md bg-white/5 border border-white/10 backdrop-blur-2xl rounded-3xl p-8 text-white shadow-2xl">
