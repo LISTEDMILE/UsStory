@@ -644,7 +644,7 @@ export default function SeeCreationViewer() {
         setLoading(false);
     }, [creationId]);
 
-    if (showPass) {
+    if (showPass && !loading) {
         return (
             <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/90 backdrop-blur-md">
                 <div className="w-[90vw] max-w-md bg-white/5 border border-white/10 backdrop-blur-2xl rounded-3xl p-8 text-white shadow-2xl">
