@@ -618,8 +618,8 @@ export default function SeeCreationViewer() {
 
     /* ================= FETCH STORY ================= */
     React.useEffect(() => {
+        setLoading(true);
         const fetchIsPrivate = async () => {
-            setLoading(true);
             try {
                 const isPrivateData = await apiFetch(
                     `/viewer/isPrivate/${creationId}`,
@@ -637,11 +637,12 @@ export default function SeeCreationViewer() {
             } catch (err) {
                 setError(err.message);
             } finally {
-                setLoading(false);
             }
         };
 
         fetchIsPrivate();
+                        setLoading(false);
+
     }, [creationId]);
 
     if (showPass) {
