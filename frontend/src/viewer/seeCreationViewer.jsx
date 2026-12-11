@@ -641,8 +641,7 @@ export default function SeeCreationViewer() {
         };
 
         fetchIsPrivate();
-                        setLoading(false);
-
+        setLoading(false);
     }, [creationId]);
 
     if (showPass) {
